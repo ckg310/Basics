@@ -1,0 +1,41 @@
+1) Find the full path on CCAST
+
+In the terminal (CCAST):
+
+pwd
+ls
+ls -lh
+
+If your file is in (example):
+/mmfs1/projects/barney.geddes/chandan.gautam/TEST1/data.csv
+
+That exact path is what you use in R.
+
+2) In R, set/confirm your working directory (optional but helpful)
+getwd()
+setwd("/mmfs1/projects/barney.geddes/chandan.gautam/TEST1")
+list.files()
+3) Load common file types
+CSV
+df <- read.csv("data.csv", stringsAsFactors = FALSE, check.names = FALSE)
+# or with readr (faster)
+# library(readr)
+# df <- readr::read_csv("data.csv")
+TSV / tab-delimited
+df <- read.delim("data.tsv", stringsAsFactors = FALSE, check.names = FALSE)
+# or
+# library(readr)
+# df <- readr::read_tsv("data.tsv")
+Excel (.xlsx)
+library(readxl)
+df <- read_excel("ICE_04 fEB 2026.xlsx", sheet = 1)
+R objects
+load("mydata.RData")   # loads objects into environment
+obj <- readRDS("obj.rds")
+4) Use absolute paths if you don’t want to setwd()
+df <- read.csv("/mmfs1/projects/barney.geddes/chandan.gautam/TEST1/data.csv",
+               stringsAsFactors = FALSE, check.names = FALSE)
+5) Quick sanity checks
+dim(df)
+head(df)
+colnames(df)
